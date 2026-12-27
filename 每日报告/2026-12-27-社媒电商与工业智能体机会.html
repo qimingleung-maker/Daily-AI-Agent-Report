@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Agent 创业机会日报</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#1a2233; --sub:#5b6474; --line:#e6eaf2;
+    --brand:#3b5bfd; --brand2:#7a3bff; --accent:#ff5c72; --gold:#f59e0b;
+    --hi:#ef4444; --mid:#3b82f6; --low:#94a3b8;
+    --shadow:0 6px 24px rgba(26,34,51,.07);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(180deg,#eef1fb 0%,var(--bg) 260px);
+    color:var(--ink); line-height:1.65; padding-bottom:60px;
+  }
+  .container{max-width:1000px; margin:0 auto; padding:0 20px}
+
+  /* ===== 头部 ===== */
+  header{
+    padding:34px 0 22px;
+    background:radial-gradient(1200px 300px at 50% -80px, rgba(59,91,253,.18), transparent);
+  }
+  .eyebrow{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--brand);
+    background:rgba(59,91,253,.08); border:1px solid rgba(59,91,253,.18); padding:4px 12px; border-radius:999px}
+  h1{font-size:30px; letter-spacing:.5px; margin:12px 0 6px}
+  h1 .grad{
+    background:linear-gradient(90deg,var(--brand),var(--brand2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .subtitle{color:var(--sub); font-size:14.5px; max-width:760px}
+  .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  .chip{font-size:13px; color:var(--sub); background:var(--card); border:1px solid var(--line);
+    padding:5px 12px; border-radius:999px; box-shadow:var(--shadow)}
+
+  /* ===== 控制条 ===== */
+  .controls{display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+    margin:20px 0 26px; padding:14px 18px; background:var(--card); border:1px solid var(--line);
+    border-radius:16px; box-shadow:var(--shadow)}
+  .tts-btn{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+    border:none; padding:11px 20px; border-radius:12px; font-size:15px; font-weight:600; color:#fff;
+    background:linear-gradient(90deg,var(--brand),var(--brand2));
+    box-shadow:0 6px 18px rgba(59,91,253,.35); transition:transform .15s, box-shadow .15s;
+  }
+  .tts-btn:hover{transform:translateY(-1px)}
+  .tts-btn:active{transform:translateY(0)}
+  .tts-btn.playing{background:linear-gradient(90deg,var(--accent),#ff7a5c);
+    box-shadow:0 6px 18px rgba(255,92,114,.35); animation:pulse 1.6s infinite}
+  .tts-btn .ico{font-size:18px; line-height:1}
+  .tts-hint{font-size:13px; color:var(--sub)}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+  /* ===== 概览统计 ===== */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:30px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow)}
+  .stat b{display:block; font-size:26px; letter-spacing:.5px}
+  .stat span{font-size:13px; color:var(--sub)}
+
+  /* ===== 分区标题 ===== */
+  .section{margin-bottom:34px}
+  .section-title{display:flex; align-items:center; gap:10px; font-size:21px; font-weight:700; margin-bottom:6px}
+  .section-title .bar{width:6px; height:22px; border-radius:3px; background:linear-gradient(180deg,var(--brand),var(--brand2))}
+  .section-title.social .bar{background:linear-gradient(180deg,#ff5c72,#ff8a5c)}
+  .section-desc{color:var(--sub); font-size:13.5px; margin-bottom:16px}
+
+  /* ===== 卡片 ===== */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden;
+    animation:fadeUp .5s both; transition:transform .18s, box-shadow .18s;
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:0 12px 30px rgba(26,34,51,.10)}
+  .card-head{padding:16px 20px; cursor:pointer; display:flex; gap:14px; align-items:flex-start}
+  .card-index{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    font-weight:700; font-size:14px; color:#fff; background:linear-gradient(135deg,var(--brand),var(--brand2))}
+  .section.social .card-index{background:linear-gradient(135deg,#ff5c72,#ff8a5c)}
+  .card-main{flex:1 1 auto; min-width:0}
+  .card-title-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+  .card-title{font-size:16.5px; font-weight:700}
+  .badge{font-size:11.5px; padding:2px 9px; border-radius:999px; white-space:nowrap; font-weight:600}
+  .b-hi{background:#fee2e2; color:#b91c1c} .b-mid{background:#dbeafe; color:#1d4ed8} .b-low{background:#eef2f7; color:#64748b}
+  .b-easy{background:#dcfce7; color:#15803d} .b-med{background:#fef3c7; color:#b45309} .b-hard{background:#fde2e2; color:#b91c1c}
+  .summary{color:var(--sub); font-size:13.5px; margin-top:4px}
+  .chev{flex:0 0 auto; color:#9aa4b5; font-size:13px; margin-top:6px; transition:transform .25s}
+  .card.open .chev{transform:rotate(180deg)}
+
+  .expandable{display:grid; grid-template-rows:0fr; transition:grid-template-rows .32s ease}
+  .card.open .expandable{grid-template-rows:1fr}
+  .expand-inner{overflow:hidden}
+  .card-body{border-top:1px dashed var(--line); padding:16px 20px 18px; display:grid; gap:10px}
+  .row{display:grid; grid-template-columns:96px 1fr; gap:10px; font-size:13.5px}
+  .row .k{color:var(--sub); font-weight:600; flex-shrink:0}
+  .row .v{color:var(--ink)}
+  .row .v a{color:var(--brand); text-decoration:none}
+  .tag{display:inline-block; background:#f1f4fb; color:#3f4a63; border-radius:6px; padding:1px 8px;
+    font-size:12.5px; margin:2px 4px 2px 0}
+  @media(max-width:640px){ .row{grid-template-columns:1fr} .row .k{margin-bottom:-6px} }
+
+  footer{margin-top:36px; padding-top:20px; border-top:1px solid var(--line);
+    color:#8a93a5; font-size:12.5px; line-height:1.7}
+  footer a{color:#8a93a5}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <span class="eyebrow">📈 AI × Agent 创业机会日报</span>
+    <h1><span class="grad" id="report-title">社媒电商 AI 与 Agent 市场机会</span></h1>
+    <p class="subtitle" id="report-subtitle">聚焦「社媒电商 AI 提效/自动化/无人化」与「传统行业 AI+智能体+自动化改造」的真实需求、变现路径与可落地的订单机会。</p>
+    <div class="meta">
+      <span class="chip" id="report-date">📅 2026-10-18</span>
+      <span class="chip">🕖 每日 07:00 自动更新</span>
+      <span class="chip">🎯 1~2 人 · 年利润 100~200 万</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="tts-btn" id="ttsBtn" type="button">
+      <span class="ico" id="ttsIco">▶</span><span id="ttsLabel">语音播报</span>
+    </button>
+    <span class="tts-hint" id="ttsHint">免费 · 浏览器内置语音合成 · 点击播报/暂停/继续</span>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div id="report"></div>
+
+  <footer id="footer">
+    生成时间：<span id="gen-time"></span>　|　内容由 DeepSeek 搜索 + 模型归纳生成，仅供参考与启发，不构成投资建议。<br>
+    数据来源：DeepSeek 搜索 API（每条机会内已标注需求信号与来源）。低谷（半价）时段：工作日 9:00–12:00、14:00–18:00 以外，及周末、法定节假日全天。
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   【每日只需替换下面这段数据】即可生成当日报告
+   ============================================================ */
+const REPORT = {"title": "社媒电商AI与工业Agent机会清单", "slug": "社媒电商与工业智能体机会", "subtitle": "覆盖社媒电商AI数字人提效/无人化，与传统行业AI+智能体+自动化改造两大方向，面向1~2人小团队、年利润100~200万元的8个可落地机会", "opportunities": [{"domain": "social", "title": "产业带数字人直播托管服务", "summary": "一人多账号7×24小时开播，艾瑞预测中小商家AI数字人直播渗透率2026年底升至40%-45%", "priority": "高", "difficulty": "易", "market": "中小商家AI直播代运营", "pain": "中小商家请不起主播团队：真人直播日均有效开播仅6小时且集中在18-24点黄金时段，凌晨流量无人值守；商家自己上数字人又不会搭话术库、不会看数据", "signal": "今日头条2026-11-10报道临沂红人里电商基地「一个人输入指令，就能同时管护多个账号同步开播」；微信公众平台2026-02-05：京东数字人累计服务超45000家品牌，成本低至真人1/10，平均转化率提升30%；艾瑞预测中小商家AI数字人直播渗透率从2024年12%-15%升至2026年底40%-45%", "customer": "产业带中小商家、工厂店、本地生活门店、白牌服饰/食品商家", "product": "托管服务包：账号搭建+数字人形象+品类话术知识库+7×24排班+每周数据复盘报告", "monetize": "月度托管服务费+增量GMV分成，叠加形象/话术包一次性制作费", "revenue": "4000~8000元/店/月，GMV增量分成1%~3%；25家店≈年180万元", "coldstart": "1）锁定一个产业带（临沂/义乌/白沟），免费打样3家跑7天；2）把该品类话术、卖点、违规词沉淀成可复用模板；3）用夜间时段GMV与转化率对比数据在本地商家群转介绍", "benchmark": "临沂浩瀚鑫途数字人、京东数字人、百度一镜数字人直播", "risk": "平台对数字人直播的标识与流量规则会调整；同质化价格战明显；GMV分成需平台数据可核账，合同里要写清归因口径"}, {"domain": "social", "title": "直播话术知识库与风控中台", "summary": "AI直播真正的杠杆点不是形象而是话术，高说服力数字人可使同商品转化率平均提升30%", "priority": "中", "difficulty": "中", "market": "AI直播内容与合规工具", "pain": "商家自己上数字人，最担心三件事：答不上价格规格、弹幕问超纲就卡住、话术被平台判违规；数字人3.0强调垂直领域大模型微调+实时读弹幕生成话术，但中小团队完全没有这套资产", "signal": "科普中国2026-04-02：数字人直播3.0接入垂直领域大模型微调，实时读取评论生成话术并主动引导下单；网易2026-05-13：百度一镜「同一个商品对比，转化率平均提升30%」；上海证券报2026-09-24：谦寻羚客AI把「前置风控」列为AI三大价值之一", "customer": "数字人代运营服务商、品牌店播团队、产业带MCN与直播培训机构", "product": "SaaS工具+模板包：商品知识结构化、实时弹幕应答、违规词检测与话术改写、话术A/B对比看板", "monetize": "账号订阅+品类模板包售卖+服务商年框授权", "revenue": "299~999元/月/账号，服务商年框2~5万元；覆盖30~50个账号+5家服务商即可年利润过百万", "coldstart": "1）只做2个高标准化品类（休闲食品、3C配件）话术库打样；2）找2家代运营公司免费嵌入其工作流换真实数据；3）把「违规词检测」做成免费小工具引流，再转付费库", "benchmark": "谦寻羚客AI中台、蝉妈妈/有米云类内容工具", "risk": "平台官方免费AI工具易吞掉纯工具层；话术资产易被复制，需靠数据反馈闭环形成护城河；需跟进各平台广告法与直播合规细则更新"}, {"domain": "social", "title": "出海多语种数字人内容工厂", "summary": "百度一镜海外版支持12种语言，2026被视为海外数字人直播「从1到10」的元年", "priority": "高", "difficulty": "中", "market": "跨境多语种本地化内容", "pain": "跨境卖家「用20个工具来回搓出一条视频」，多语言翻译、数字人口播、本地表达习惯三件事都要重做，人力成本高且上不了量", "signal": "网易2026-05-13：百度一镜海外版支持12种语言，负责人吴晨霞直言商家痛点「很痛苦用20个工具来回搓出一条视频」，并称2026年是海外数字人直播「1到10」的元年；上海证券报2026-09-24：Accio Work上传一张白底图、2分钟生成6张主图+6张详情页", "customer": "TikTok Shop/独立站跨境卖家、出海品牌、外贸工厂", "product": "按条交付的内容工厂：多语言数字人口播视频+本地化脚本改写+字幕/配音+批量排期", "monetize": "按条计费+月度内容包订阅+本地化脚本策划增值", "revenue": "单条80~300元，月包5000~2万元；20~30家客户≈年150万元以上", "coldstart": "1）只选1个平台1个市场（如TikTok Shop印尼/沙特）打透；2）用数字人平台+视频模型先跑30条样片；3）找3家卖家做A/B测试，用播放与成交数据签月包", "benchmark": "百度一镜海外版、特看科技、阿里Accio Work、Alvin's Club", "risk": "各国对AI生成内容的标识与广告合规不同；视频模型价格波动影响毛利；本地文化表达出错会反噬品牌，需本地校对环节"}, {"domain": "social", "title": "直播闲时时段数字人承包", "summary": "森马在服饰直播用数字人打非黄金时段，「有几千万元增量、百分百由AI完成」", "priority": "中", "difficulty": "易", "market": "品牌店播时段增量运营", "pain": "品牌店播的真人主播高度集中在黄金时段，凌晨等时段排班成本高、主播流失率高，流量白白空转；品牌也不敢把整场交给AI", "signal": "微信公众平台2026-02-05：森马集团在服饰直播率先引入AI数字人承担非黄金时段，巴拉巴拉电商运营高级总监张嘉栋称数字人直播「有几千万的增量，这里面百分百是AI来完成的」；京东数字人7×24小时覆盖夜间流量低谷期", "customer": "已有稳定店播的腰部品牌、区域连锁零售、家纺/服饰/母婴类目", "product": "时段承包服务：数字人值守+夜间选品与福利节奏SOP+次日数据复盘+真人主播交接脚本", "monetize": "保底服务费+该时段增量GMV分成", "revenue": "8000~2万元/月/品牌；10~15家品牌≈年150万元以上", "coldstart": "1）免费接管1家品牌凌晨2-6点做4周对照实验；2）沉淀夜间福利节奏与话术SOP；3）用增量数据谈年框，再复制到同品类商家", "benchmark": "森马/巴拉巴拉数字人夜播、京东数字人", "risk": "增量归因易起争议，需设置同期对照与平台数据口径；夜间流量依赖投放预算配合；平台对纯AI直播的治理政策需持续跟踪"}, {"domain": "industry", "title": "中小工厂非标报价智能体", "summary": "化妆品/钣金代工厂订单输入系统，AI「报价员」几秒出报价并联动原料下单", "priority": "高", "difficulty": "中", "market": "中小工厂报价与询价自动化", "pain": "非标订单报价全靠老板或老师傅拍脑袋：慢、口径不统一、报低了亏本、报高了掉单；客户等报价期间就流失到别家", "signal": "经济网2026-10-08：做化妆品的小工厂订单输入系统，AI「报价员」几秒就能给出报价并完成原料下单；科创板日报2026-11-20：黑湖科技覆盖报价、采购、工艺拆解等环节，单次推理成本约0.3~1元，已有约2000家客户使用", "customer": "化妆品代工、注塑、钣金、印刷包装等小批量多品种中小工厂（20~200人）", "product": "轻量Agent：企业微信/微信入口+工厂专属成本参数表+自动生成报价单PDF与原料采购建议", "monetize": "一次性实施费+年度订阅，按报价单量阶梯计价", "revenue": "实施1~3万元+年费6000~1.5万元；30家工厂≈年100~150万元", "coldstart": "1）只选一个细分行业，深度访谈5家老板梳理成本结构；2）做1家试点，把报价口径与历史单搬进Agent；3）依靠园区、行业协会与展会复制同行业客户", "benchmark": "黑湖科技报价/采购智能体、黑湖小工单", "risk": "成本与客户价数据极度敏感，需私有化或字段级权限；工厂回款周期长；警惕无边界定制化，必须做行业模板化产品"}, {"domain": "industry", "title": "图纸拆单与工序派工Agent", "summary": "汽车零件小厂图纸进系统几十秒拆出十几道工序并通知工人，政策要求2027年推出1000个高水平工业智能体", "priority": "高", "difficulty": "中", "market": "中小机加工工艺拆解与排程", "pain": "工艺拆解靠老师傅、排产靠脑算，订单交期/设备产能/模具/库存/排班几十个变量；信息卡在纸质工单和微信群里，插单一次全厂乱", "signal": "经济网2026-10-08：做汽车零件的小工厂，图纸传进系统AI「拆单员」几十秒拆出十几道工序并通知各环节工人；科创板日报2026-11-20：黑湖图纸拆解把原来熟练工半小时到半天的工作压缩到约一分钟；工信部等八部门《「人工智能+制造」专项行动实施意见》（2026年1月）提出到2027年推出1000个高水平工业智能体", "customer": "机加工、五金、模具、汽配、非标设备等30~200人小批量工厂", "product": "拆单+排产+报工Agent：图纸解析→工序与工时拆解→排产与插单重排→工位通知，低侵入兼容纸质单据与Excel台账", "monetize": "年订阅+按工单量阶梯收费，叠加流程改造咨询费", "revenue": "年费1~3万元/厂；40~60家工厂≈年120~180万元", "coldstart": "1）找1家30~100人机加工厂免费做拆单模板与工序库；2）沉淀相似件匹配与工艺规则库；3）以「交期准、插单不乱」为卖点在同园区与供应链上下游复制", "benchmark": "黑湖科技、美云智数美擎智能体工厂、联想鲁班排产智能体", "risk": "现场数据零散、需要大量现场教育；AI决策需划定「AI辅助、人终审」边界以免背责任；交付重、人力容易被拖垮，必须严格限定行业与工艺范围"}, {"domain": "industry", "title": "外贸询盘多语种接待Agent", "summary": "非工作时段托管跨境客服与多语种翻译，直击县域外贸企业「招人难」", "priority": "高", "difficulty": "易", "market": "跨境B2B询盘与客服自动化", "pain": "县域外贸企业招不到人、时差导致询盘回复慢；卖家虽普遍用AI，但多数仍停留在单点工具，没人把询盘→报价→跟进的流程真正跑通", "signal": "中新社2026-09-18：易运盈自研「AI盈出海智能体」在员工非工作时段托管跨境客服咨询、自动解答商品问题并完成多语种翻译，直接缓解县域外贸企业招人难；同场阿里国际站副总裁称跨境电商正从B2B迈向A2A智能体协作时代；亚马逊2026年6月数据：超98%受访中国卖家已使用AI工具，其中仅16%进阶到部署AI工作流或智能体", "customer": "中国制造网/阿里国际站/独立站中小卖家、县域外贸工厂", "product": "Agent托管服务：多语种询盘识别型号参数→自动报价单→跟进节奏→CRM记录与人工兜底提醒", "monetize": "月费+按有效询盘量阶梯计费，报价单模板订制收费", "revenue": "2000~6000元/月/店；30~50家店≈年120~200万元", "coldstart": "1）选一个品类（机械配件/劳保/五金）整理产品参数与报价口径；2）接1家工商家跑2周，量化响应时长与回复率提升；3）在跨境电商交易会、县域商务局组织的培训上做案例复制", "benchmark": "易运盈AI盈出海智能体、阿里Accio工作台", "risk": "报价错误会承担商业责任，必须设置人工确认阈值；依赖平台API，需考虑封号与合规；小语种翻译质量需人工抽检"}, {"domain": "industry", "title": "老师傅经验知识库Agent", "summary": "把散落在纸质单据与微信群的工艺经验，变成Agent可调用的企业知识资产", "priority": "中", "difficulty": "中", "market": "制造业知识沉淀与新人培训", "pain": "懂工艺、懂生产、懂管理的老师傅是稀缺资源且留不住；经验只存在脑中、微信和纸质单据里，新人上手慢、基层带不动", "signal": "科技日报2026-12-17：四川航空基于火山引擎知识引擎veKnow梳理99个业务场景、15万条相似提问，客服日均接通量提升约2.5倍、自助办结提升近4倍；大北农把算账方法、猪圈改造方案沉淀为AI可消费的知识资产，基层饲料销售变经营顾问、一人创造百万营收；IDC：应用大模型及智能体的工业企业比例从2024年9.6%升至2025年47.5%", "customer": "200~2000人的中型制造企业、集团品质与培训部门", "product": "垂直行业知识引擎：文档/工单/语音访谈采集→结构化知识库→企业微信或飞书机器人问答→新人陪练与考核", "monetize": "项目制实施费+年度维护订阅，按知识库规模扩容收费", "revenue": "3~8万元/项目+年维护1~2万元；20~30个项目≈年120~200万元", "coldstart": "1）锁定一个细分行业（如紧固件、涂装、包装）做知识模板；2）用语音访谈采集3位老师傅经验做出样板问答；3）通过行业媒体、地方工信活动获取第一批试点客户", "benchmark": "火山引擎veKnow、微软Copilot Studio、大北农知识资产案例", "risk": "知识采集高度依赖人，交付周期易失控；企业工艺数据保密要求高，需私有化部署；ROI难量化，需用「新人上手周期缩短」等硬指标表达"}], "date": "2026-12-27"};
+/* ============================================================
+   以下为渲染与语音播报逻辑，通常无需改动
+   ============================================================ */
+
+const DOMAIN_META = {
+  social:  { key:"social",  name:"一、社媒电商 AI 提效 · 自动化 · 无人化", desc:"面向电商/带货/内容运营场景，AI 替代重复人力、延长营业时长、放大投放 ROI。", emoji:"🛒" },
+  industry:{ key:"industry",name:"二、传统行业 AI + 智能体 + 自动化改造",      desc:"面向制造、外贸、零售、餐饮、物流、办公等场景，把 AI Agent 嵌入业务流程降本增效。", emoji:"🏭" }
+};
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function badge(priority){
+  if(priority==='高') return '<span class="badge b-hi">优先级 高</span>';
+  if(priority==='中') return '<span class="badge b-mid">优先级 中</span>';
+  return '<span class="badge b-low">优先级 低</span>';
+}
+function diffBadge(d){
+  if(d==='易') return '<span class="badge b-easy">落地 易</span>';
+  if(d==='难') return '<span class="badge b-hard">落地 难</span>';
+  return '<span class="badge b-med">落地 中</span>';
+}
+
+function render(){
+  const root = document.getElementById('report');
+  const statsEl = document.getElementById('stats');
+  document.getElementById('report-title').textContent = REPORT.title;
+  document.getElementById('report-subtitle').textContent = REPORT.subtitle;
+  document.getElementById('report-date').textContent = '📅 ' + REPORT.date;
+  document.title = REPORT.date + ' · ' + REPORT.title;
+
+  const list = REPORT.opportunities;
+  const hi = list.filter(o=>o.priority==='高').length;
+  statsEl.innerHTML = `
+    <div class="stat"><b>${list.length}</b><span>今日机会线索</span></div>
+    <div class="stat"><b>${hi}</b><span>高优先 · 建议先做</span></div>
+    <div class="stat"><b>${new Set(list.map(o=>o.domain)).size}</b><span>覆盖赛道</span></div>
+    <div class="stat"><b>100~200万</b><span>年度利润目标</span></div>`;
+
+  let html = '';
+  for(const meta of Object.values(DOMAIN_META)){
+    const items = list.filter(o=>o.domain===meta.key);
+    if(!items.length) continue;
+    html += `<div class="section ${meta.key}">
+      <div class="section-title">${meta.emoji}<span class="bar"></span>${meta.name}</div>
+      <div class="section-desc">${meta.desc}</div>`;
+    items.forEach((o,i)=>{
+      html += `
+      <article class="card" data-index="${list.indexOf(o)}">
+        <div class="card-head" onclick="this.parentElement.classList.toggle('open')">
+          <div class="card-index">${list.indexOf(o)+1}</div>
+          <div class="card-main">
+            <div class="card-title-row">
+              <span class="card-title">${escapeHtml(o.title)}</span>
+              ${badge(o.priority)} ${diffBadge(o.difficulty)}
+              <span class="badge b-low">${escapeHtml(o.market)}</span>
+            </div>
+            <div class="summary">${escapeHtml(o.summary)}</div>
+          </div>
+          <div class="chev">▼</div>
+        </div>
+        <div class="expandable"><div class="expand-inner">
+          <div class="card-body">
+            <div class="row"><div class="k">🎯 痛点/需求</div><div class="v">${escapeHtml(o.pain)}</div></div>
+            <div class="row"><div class="k">📡 需求信号</div><div class="v">${escapeHtml(o.signal)}</div></div>
+            <div class="row"><div class="k">👥 目标客户</div><div class="v">${escapeHtml(o.customer)}</div></div>
+            <div class="row"><div class="k">🧩 产品形态</div><div class="v">${escapeHtml(o.product)}</div></div>
+            <div class="row"><div class="k">💰 变现路径</div><div class="v">${escapeHtml(o.monetize)}</div></div>
+            <div class="row"><div class="k">📊 收入模型</div><div class="v">${escapeHtml(o.revenue)}</div></div>
+            <div class="row"><div class="k">🚀 冷启动</div><div class="v">${escapeHtml(o.coldstart)}</div></div>
+            <div class="row"><div class="k">🔍 对标案例</div><div class="v">${escapeHtml(o.benchmark)}</div></div>
+            <div class="row"><div class="k">⚠️ 风险</div><div class="v">${escapeHtml(o.risk)}</div></div>
+          </div>
+        </div></div>
+      </article>`;
+    });
+    html += '</div>';
+  }
+  root.innerHTML = html;
+
+  // 卡片入场动效错峰
+  document.querySelectorAll('.card').forEach((el,i)=>{
+    el.style.animationDelay = (i*0.05)+'s';
+  });
+
+  document.getElementById('gen-time').textContent = new Date().toLocaleString('zh-CN',{hour12:false});
+}
+
+/* ============ 语音播报（免费 · 浏览器 speechSynthesis） ============ */
+let voices = [];
+function loadVoices(){
+  voices = window.speechSynthesis.getVoices() || [];
+}
+loadVoices();
+window.speechSynthesis.onvoiceschanged = loadVoices;
+
+function pickVoice(){
+  const zh = voices.filter(v=>/zh/i.test(v.lang));
+  const rank = (v)=>{
+    const n = v.name.toLowerCase();
+    if(/xiaoxiao/.test(n)) return 0;
+    if(/yunxi|yunyang/.test(n)) return 1;
+    if(/xiaoyi|huihui|xiaobei/.test(n)) return 2;
+    if(/neural|natural/.test(n)) return 3;
+    if(/zh-cn|zh_cn|zh-hk|zh-tw/.test(v.lang.toLowerCase())) return 4;
+    return 5;
+  };
+  const pool = zh.length ? zh : voices;
+  return pool.sort((a,b)=>rank(a)-rank(b))[0] || null;
+}
+
+function buildText(){
+  const parts = [REPORT.title + '。', '报告日期 ' + REPORT.date + '。'];
+  const social = REPORT.opportunities.filter(o=>o.domain==='social');
+  const industry = REPORT.opportunities.filter(o=>o.domain==='industry');
+  const sectionText = (label, list)=>{
+    if(!list.length) return;
+    parts.push(label + '，共 ' + list.length + ' 条机会。');
+    list.forEach((o,i)=>{
+      parts.push(`第 ${i+1} 条，${o.title}。${o.summary}。痛点：${o.pain}。变现路径：${o.monetize}。冷启动建议：${o.coldstart}。`);
+    });
+  };
+  sectionText(DOMAIN_META.social.name, social);
+  sectionText(DOMAIN_META.industry.name, industry);
+  return parts.join('\n');
+}
+
+function splitText(text){
+  const sentences = text.split(/(?<=[。！？!?；;\n])/);
+  const chunks = [];
+  let cur = '';
+  for(const s of sentences){
+    if((cur+s).length > 220 && cur){ chunks.push(cur); cur = ''; }
+    cur += s;
+  }
+  if(cur.trim()) chunks.push(cur);
+  return chunks;
+}
+
+const tts = {
+  speaking:false, paused:false, chunks:[], idx:0, voice:null,
+  start(){
+    if(!('speechSynthesis' in window)){ alert('当前浏览器不支持语音合成'); return; }
+    if(this.speaking && !this.paused){ this.pause(); return; }
+    if(this.speaking && this.paused){ this.resume(); return; }
+    if(!voices.length) loadVoices();
+    this.voice = pickVoice();
+    this.chunks = splitText(buildText());
+    this.idx = 0;
+    this.speaking = true; this.paused = false;
+    window.speechSynthesis.cancel();
+    this.speakNext();
+    updateBtn();
+  },
+  speakNext(){
+    if(!this.speaking || this.idx >= this.chunks.length){
+      this.stop(); return;
+    }
+    const u = new SpeechSynthesisUtterance(this.chunks[this.idx]);
+    if(this.voice) u.voice = this.voice;
+    u.lang = this.voice ? this.voice.lang : 'zh-CN';
+    u.rate = 1.0; u.pitch = 1.0;
+    u.onend = ()=>{ this.idx++; this.speakNext(); };
+    u.onerror = ()=>{ this.idx++; this.speakNext(); };
+    window.speechSynthesis.speak(u);
+  },
+  pause(){ this.paused = true; window.speechSynthesis.pause(); updateBtn(); },
+  resume(){ this.paused = false; window.speechSynthesis.resume(); updateBtn(); },
+  stop(){ this.speaking = false; this.paused = false; window.speechSynthesis.cancel(); updateBtn(); }
+};
+
+function updateBtn(){
+  const b = document.getElementById('ttsBtn');
+  const ico = document.getElementById('ttsIco');
+  const label = document.getElementById('ttsLabel');
+  const hint = document.getElementById('ttsHint');
+  if(tts.speaking && !tts.paused){
+    b.classList.add('playing'); ico.textContent='⏸'; label.textContent='暂停播报';
+    hint.textContent = '正在播报…（' + (tts.voice?tts.voice.name:'系统默认中文音色') + '）';
+  } else if(tts.speaking && tts.paused){
+    b.classList.add('playing'); ico.textContent='▶'; label.textContent='继续播报';
+    hint.textContent = '已暂停，点击继续';
+  } else {
+    b.classList.remove('playing'); ico.textContent='▶'; label.textContent='语音播报';
+    hint.textContent = '免费 · 浏览器内置语音合成 · 点击播报/暂停/继续';
+  }
+}
+
+document.getElementById('ttsBtn').addEventListener('click', ()=>tts.start());
+
+render();
+</script>
+</body>
+</html>
